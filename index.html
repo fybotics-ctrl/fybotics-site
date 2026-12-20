@@ -24,6 +24,21 @@
 <link rel="icon" href="./assets/mark.webp" type="image/webp">
 <link rel="stylesheet" href="./assets/site.css">
 <style>.home-logo{display:grid;place-items:center;min-height:clamp(10rem,28vw,19rem);padding:clamp(1.5rem,4vw,3rem)}.home-logo img{width:100%;max-width:30rem}</style>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-in { animation: fy-arrive 650ms cubic-bezier(.2,.72,.26,1) backwards; }
+  #products .card.scroll-in:nth-child(2) { animation-delay: 65ms; }
+  #products .card.scroll-in:nth-child(3) { animation-delay: 130ms; }
+  .scroll-in:focus-within { animation: none; }
+  @keyframes fy-arrive {
+    from { opacity: .72; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (max-width: 34rem) and (prefers-reduced-motion: no-preference) {
+  #products .card.scroll-in:nth-child(n) { animation-delay: 0ms; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,5 +55,20 @@
 <section class="section" id="services"><div class="wrap callout"><p class="eyebrow">Engineering services</p><h2>From CAD and electronics to robotics software</h2><p>Discuss a scoped build for your lab, student team or startup: 3D design and printing, PCB design and manufacturing, embedded firmware, or ROS integration.</p><div class="actions"><a class="button" href="./services/">Explore engineering services</a></div></div></section><section class="section" id="contact"><div class="wrap callout"><h2>Want to try a robot or discuss a build?</h2><p>Tell us what you’re working on and which platform or service you’d like to explore.</p><div class="actions"><a class="button primary" href="./contact/">Contact FYBOTICS</a></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footline"><span>FYBOTICS · Robotics &amp; engineering in India</span><a href="mailto:info@fybotics.com">info@fybotics.com</a></div></footer>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('scroll-in');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -28px 0px', threshold: 0.12 });
+  document.querySelectorAll('#products .eyebrow, #products h2, #products .card, #services .callout')
+    .forEach(element => reveal.observe(element));
+})();
+</script>
 </body>
 </html>
